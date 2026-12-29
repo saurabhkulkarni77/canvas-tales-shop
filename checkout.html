@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Canvas Tales by S</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="index.html">Canvas Tales<small>by S</small></a>
+  <nav>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">YouTube</a>
+    <a class="cartlink" href="cart.html">Cart (<span id="cartcount">0</span>)</a>
+  </nav>
+</div>
+
+<div class="section-head"><div class="rule"></div><h2>Checkout</h2><p>Shipping is calculated below. Card payment opens on a secure payment page.</p></div>
+<div class="wrap">
+  <div id="checkoutbox"></div>
+  <form id="shipform" style="margin-top:30px;">
+    <label>Full name</label><input type="text" id="f-name" required>
+    <label>Email</label><input type="email" id="f-email" required>
+    <label>Street address</label><input type="text" id="f-addr" required>
+    <label>City</label><input type="text" id="f-city" required>
+    <label>State</label><input type="text" id="f-state" required>
+    <label>ZIP code</label><input type="text" id="f-zip" required>
+    <label>Delivery</label>
+    <select id="f-ship">
+      <option value="standard">Standard shipping (3 to 5 business days) — $9.99</option>
+      <option value="expedited">Expedited shipping (1 to 2 business days) — $24.99</option>
+      <option value="pickup">Local pickup in Richardson, TX — Free</option>
+    </select>
+    <div class="totals" id="checkouttotals"></div>
+    <div style="text-align:right; margin-top:14px;">
+      <button type="submit" class="btn solid">Pay Securely</button>
+    </div>
+    <div class="note" id="paynote">Card checkout is being connected. Your cart and shipping are saved in this browser, and the pay button activates the moment the payment account is linked.</div>
+  </form>
+</div>
+
+<footer>
+  <div>© 2026 Canvas Tales by S · Richardson, Texas</div>
+  <div><a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">Watch the paintings being made</a></div>
+</footer>
+<script src="store.js"></script>
+</body>
+</html>

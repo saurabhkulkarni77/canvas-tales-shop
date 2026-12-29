@@ -3,118 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Canvas Tales by S — Original Paintings</title>
-<meta name="description" content="Original paintings by Saurabh Kulkarni. Acrylic and oil pastel works: night skies, moons, seas and solitary trees. Richardson, Texas.">
-<style>
-  :root { --ink:#1a1a18; --mut:#6f6a61; --line:#ddd8cf; --bg:#faf9f6; --accent:#7a5c2e; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Didot','Bodoni MT',Georgia,serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  a { color:inherit; }
-  .topbar { display:flex; justify-content:space-between; align-items:baseline; padding:26px 5vw 18px; border-bottom:1px solid var(--line); }
-  .brand { font-size:1.35rem; letter-spacing:.35em; text-transform:uppercase; }
-  .brand small { display:block; letter-spacing:.5em; font-size:.6rem; color:var(--mut); margin-top:5px; }
-  nav a { font-family:Helvetica,Arial,sans-serif; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; text-decoration:none; margin-left:26px; color:var(--ink); }
-  nav a:hover { color:var(--accent); }
-  .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:4vw; align-items:center; padding:56px 5vw 64px; max-width:1240px; margin:0 auto; }
-  .hero img { width:100%; max-height:74vh; object-fit:contain; }
-  .hero .kicker { font-family:Helvetica,Arial,sans-serif; font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:var(--accent); margin-bottom:18px; }
-  .hero h1 { font-size:2.6rem; font-weight:normal; font-style:italic; line-height:1.15; }
-  .hero .plate { margin-top:22px; color:var(--mut); line-height:1.9; font-size:1rem; }
-  .hero .price { font-size:1.5rem; margin-top:14px; }
-  .btn { display:inline-block; margin-top:26px; font-family:Helvetica,Arial,sans-serif; font-size:.75rem; letter-spacing:.25em; text-transform:uppercase; text-decoration:none; border:1px solid var(--ink); padding:14px 30px; transition:.2s; }
-  .btn:hover { background:var(--ink); color:var(--bg); }
-  .section-head { text-align:center; padding:30px 20px 6px; }
-  .section-head .rule { width:56px; height:1px; background:var(--accent); margin:0 auto 16px; }
-  .section-head h2 { font-weight:normal; font-size:1.7rem; letter-spacing:.14em; text-transform:uppercase; }
-  .section-head p { color:var(--mut); font-style:italic; margin-top:8px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:52px 36px; max-width:1180px; margin:0 auto; padding:44px 5vw 20px; }
-  .work { text-align:center; }
-  .work img { width:100%; height:330px; object-fit:contain; }
-  .work h3 { font-weight:normal; font-style:italic; font-size:1.2rem; margin-top:18px; }
-  .work .meta { color:var(--mut); font-size:.92rem; line-height:1.75; margin-top:5px; }
-  .work .price { margin-top:6px; font-size:1.05rem; }
-  .work .btn { margin-top:16px; padding:11px 24px; }
-  .about { max-width:680px; margin:0 auto; text-align:center; padding:56px 24px 8px; }
-  .about p { font-size:1.08rem; line-height:2; color:#33322e; }
-  .about .sig { margin-top:20px; font-style:italic; color:var(--mut); }
-  footer { border-top:1px solid var(--line); margin-top:56px; padding:30px 5vw 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:Helvetica,Arial,sans-serif; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
-  footer a { text-decoration:none; }
-  footer a:hover { color:var(--accent); }
-  @media (max-width:760px){ .hero{grid-template-columns:1fr; padding-top:36px;} .hero h1{font-size:2rem;} nav{display:none;} }
-</style>
+<title>Original Paintings — Canvas Tales by S</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="topbar">
-  <div class="brand">Canvas Tales<small>by S</small></div>
+  <a class="brand" href="index.html">Canvas Tales<small>by S</small></a>
   <nav>
-    <a href="#works">Works</a>
-    <a href="#about">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
     <a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">YouTube</a>
+    <a class="cartlink" href="cart.html">Cart (<span id="cartcount">0</span>)</a>
   </nav>
 </div>
 
 <section class="hero">
-  <img src="cliff.webp" alt="The Cliff Tree, oil pastel, framed">
+  <img src="cliff.webp" alt="The Cliff Tree, framed">
   <div>
     <div class="kicker">Featured Work</div>
     <h1>The Cliff Tree</h1>
-    <div class="plate">Oil pastel on paper<br>Painted December 28, 2026<br>Richardson, Texas</div>
-    <div class="price">$5</div>
-    <a class="btn" href="mailto:123saurabhk@gmail.com?subject=Enquiry: The Cliff Tree">Enquire</a>
+    <div class="plate">Oil pastel on paper · Sketchbook page<br>Painted December 28, 2026 · Richardson, Texas</div>
+    <div class="price">$5.00</div>
+    <button class="btn solid" onclick="addToCart('cliff')">Add to Cart</button>
+    <a class="btn" href="shop.html">View All Works</a>
   </div>
 </section>
-
-<div class="section-head" id="works">
-  <div class="rule"></div>
-  <h2>Selected Works</h2>
-  <p>Each painting is an original, one of a kind.</p>
-</div>
-
+<div class="section-head"><div class="rule"></div><h2>Selected Works</h2><p>Each painting is an original, one of a kind. When it sells, it is gone.</p></div>
 <div class="grid">
   <div class="work">
-    <img src="nl.webp" alt="Winter Northern Lights, framed">
-    <h3>Winter Northern Lights</h3>
+    <a href="product-nl.html"><img src="nl.webp" alt="Winter Northern Lights, framed"></a>
+    <h3><a href="product-nl.html">Winter Northern Lights</a></h3>
     <div class="meta">Acrylic on canvas · 16 × 20 in<br>2026</div>
-    <div class="price">$5</div>
-    <a class="btn" href="https://www.facebook.com/marketplace/item/2597041660761747" target="_blank" rel="noopener">Purchase</a>
+    <div class="price">$5.00</div>
+    <button class="btn" onclick="addToCart('nl')">Add to Cart</button>
   </div>
   <div class="work">
-    <img src="beach.webp" alt="Beach Waves, framed">
-    <h3>Beach Waves</h3>
+    <a href="product-beach.html"><img src="beach.webp" alt="Beach Waves, framed"></a>
+    <h3><a href="product-beach.html">Beach Waves</a></h3>
     <div class="meta">Acrylic on canvas · 16 × 20 in<br>2026</div>
-    <div class="price">$5</div>
-    <a class="btn" href="https://www.facebook.com/marketplace/item/2226894441533565" target="_blank" rel="noopener">Purchase</a>
+    <div class="price">$5.00</div>
+    <button class="btn" onclick="addToCart('beach')">Add to Cart</button>
   </div>
   <div class="work">
-    <img src="cliff.webp" alt="The Cliff Tree, framed">
-    <h3>The Cliff Tree</h3>
-    <div class="meta">Oil pastel on paper<br>2026</div>
-    <div class="price">$5</div>
-    <a class="btn" href="mailto:123saurabhk@gmail.com?subject=Enquiry: The Cliff Tree">Enquire</a>
+    <a href="product-cliff.html"><img src="cliff.webp" alt="The Cliff Tree, framed"></a>
+    <h3><a href="product-cliff.html">The Cliff Tree</a></h3>
+    <div class="meta">Oil pastel on paper · Sketchbook page<br>2026</div>
+    <div class="price">$5.00</div>
+    <button class="btn" onclick="addToCart('cliff')">Add to Cart</button>
   </div>
   <div class="work">
-    <img src="aurora.webp" alt="Aurora in My Sketchbook, framed">
-    <h3>Aurora in My Sketchbook</h3>
-    <div class="meta">Acrylic on paper<br>2026</div>
-    <div class="price">$5</div>
-    <a class="btn" href="mailto:123saurabhk@gmail.com?subject=Enquiry: Aurora in My Sketchbook">Enquire</a>
-  </div>
-</div>
-
-<div class="about" id="about">
-  <div class="section-head">
-    <div class="rule"></div>
-    <h2>About the Artist</h2>
-  </div>
-  <p>Saurabh Kulkarni paints night skies, moons, seas and solitary trees from Richardson, Texas. Working in acrylic and oil pastel, he films every painting from blank page to final stroke, so each work arrives with its own story of how it came to be.</p>
-  <p class="sig">— Canvas Tales by S</p>
-</div>
+    <a href="product-aurora.html"><img src="aurora.webp" alt="Aurora in My Sketchbook, framed"></a>
+    <h3><a href="product-aurora.html">Aurora in My Sketchbook</a></h3>
+    <div class="meta">Acrylic on paper · Sketchbook page<br>2026</div>
+    <div class="price">$5.00</div>
+    <button class="btn" onclick="addToCart('aurora')">Add to Cart</button>
+  </div></div>
 
 <footer>
   <div>© 2026 Canvas Tales by S · Richardson, Texas</div>
   <div><a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">Watch the paintings being made</a></div>
 </footer>
-
+<script src="store.js"></script>
 </body>
 </html>
