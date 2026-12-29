@@ -3,83 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Canvas Tales by S — Original Paintings for Sale</title>
-<meta name="description" content="Original hand painted artwork by Saurabh Kulkarni, Richardson TX. Acrylic and oil pastel paintings, each one of a kind.">
+<title>Canvas Tales by S — Original Paintings</title>
+<meta name="description" content="Original paintings by Saurabh Kulkarni. Acrylic and oil pastel works: night skies, moons, seas and solitary trees. Richardson, Texas.">
 <style>
+  :root { --ink:#1a1a18; --mut:#6f6a61; --line:#ddd8cf; --bg:#faf9f6; --accent:#7a5c2e; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: Georgia, 'Times New Roman', serif; background:#10131a; color:#eef1f6; }
-  header { text-align:center; padding:48px 20px 8px; }
-  header h1 { font-size:2.4rem; letter-spacing:1px; font-weight:normal; }
-  header h1 span { color:#8ec5ff; }
-  header p { color:#aeb8c6; margin-top:10px; font-size:1.05rem; }
-  .sub { text-align:center; color:#7f8b9c; font-size:.95rem; padding-bottom:28px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; max-width:1080px; margin:0 auto; padding:0 20px 40px; }
-  .card { background:#171b25; border:1px solid #262d3d; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
-  .card img { width:100%; height:340px; object-fit:cover; display:block; background:#0b0e14; }
-  .card .body { padding:18px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .card h2 { font-size:1.25rem; font-weight:normal; }
-  .meta { color:#9aa7ba; font-size:.92rem; }
-  .price { font-size:1.3rem; color:#ffd97a; margin-top:2px; }
-  .btn { margin-top:auto; display:inline-block; text-align:center; background:#2f6fd0; color:#fff; text-decoration:none; padding:11px 16px; border-radius:9px; font-family:Arial,sans-serif; font-size:.95rem; }
-  .btn:hover { background:#3b7fe0; }
-  .btn.alt { background:#39445a; }
-  footer { text-align:center; color:#7f8b9c; padding:10px 20px 44px; font-size:.95rem; line-height:1.7; }
-  footer a { color:#8ec5ff; }
+  body { font-family:'Didot','Bodoni MT',Georgia,serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .topbar { display:flex; justify-content:space-between; align-items:baseline; padding:26px 5vw 18px; border-bottom:1px solid var(--line); }
+  .brand { font-size:1.35rem; letter-spacing:.35em; text-transform:uppercase; }
+  .brand small { display:block; letter-spacing:.5em; font-size:.6rem; color:var(--mut); margin-top:5px; }
+  nav a { font-family:Helvetica,Arial,sans-serif; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; text-decoration:none; margin-left:26px; color:var(--ink); }
+  nav a:hover { color:var(--accent); }
+  .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:4vw; align-items:center; padding:56px 5vw 64px; max-width:1240px; margin:0 auto; }
+  .hero img { width:100%; max-height:74vh; object-fit:contain; }
+  .hero .kicker { font-family:Helvetica,Arial,sans-serif; font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:var(--accent); margin-bottom:18px; }
+  .hero h1 { font-size:2.6rem; font-weight:normal; font-style:italic; line-height:1.15; }
+  .hero .plate { margin-top:22px; color:var(--mut); line-height:1.9; font-size:1rem; }
+  .hero .price { font-size:1.5rem; margin-top:14px; }
+  .btn { display:inline-block; margin-top:26px; font-family:Helvetica,Arial,sans-serif; font-size:.75rem; letter-spacing:.25em; text-transform:uppercase; text-decoration:none; border:1px solid var(--ink); padding:14px 30px; transition:.2s; }
+  .btn:hover { background:var(--ink); color:var(--bg); }
+  .section-head { text-align:center; padding:30px 20px 6px; }
+  .section-head .rule { width:56px; height:1px; background:var(--accent); margin:0 auto 16px; }
+  .section-head h2 { font-weight:normal; font-size:1.7rem; letter-spacing:.14em; text-transform:uppercase; }
+  .section-head p { color:var(--mut); font-style:italic; margin-top:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:52px 36px; max-width:1180px; margin:0 auto; padding:44px 5vw 20px; }
+  .work { text-align:center; }
+  .work img { width:100%; height:330px; object-fit:contain; }
+  .work h3 { font-weight:normal; font-style:italic; font-size:1.2rem; margin-top:18px; }
+  .work .meta { color:var(--mut); font-size:.92rem; line-height:1.75; margin-top:5px; }
+  .work .price { margin-top:6px; font-size:1.05rem; }
+  .work .btn { margin-top:16px; padding:11px 24px; }
+  .about { max-width:680px; margin:0 auto; text-align:center; padding:56px 24px 8px; }
+  .about p { font-size:1.08rem; line-height:2; color:#33322e; }
+  .about .sig { margin-top:20px; font-style:italic; color:var(--mut); }
+  footer { border-top:1px solid var(--line); margin-top:56px; padding:30px 5vw 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:Helvetica,Arial,sans-serif; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
+  footer a { text-decoration:none; }
+  footer a:hover { color:var(--accent); }
+  @media (max-width:760px){ .hero{grid-template-columns:1fr; padding-top:36px;} .hero h1{font-size:2rem;} nav{display:none;} }
 </style>
 </head>
 <body>
-<header>
-  <h1>Canvas Tales <span>by S</span></h1>
-  <p>Original hand painted artwork by Saurabh Kulkarni</p>
-</header>
-<p class="sub">Every piece is one of a kind, painted by hand in Richardson, Texas. Local pickup in Richardson, or message me about shipping.</p>
+
+<div class="topbar">
+  <div class="brand">Canvas Tales<small>by S</small></div>
+  <nav>
+    <a href="#works">Works</a>
+    <a href="#about">About</a>
+    <a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">YouTube</a>
+  </nav>
+</div>
+
+<section class="hero">
+  <img src="cliff.webp" alt="The Cliff Tree, oil pastel, framed">
+  <div>
+    <div class="kicker">Featured Work</div>
+    <h1>The Cliff Tree</h1>
+    <div class="plate">Oil pastel on paper<br>Painted December 28, 2026<br>Richardson, Texas</div>
+    <div class="price">$5</div>
+    <a class="btn" href="mailto:123saurabhk@gmail.com?subject=Enquiry: The Cliff Tree">Enquire</a>
+  </div>
+</section>
+
+<div class="section-head" id="works">
+  <div class="rule"></div>
+  <h2>Selected Works</h2>
+  <p>Each painting is an original, one of a kind.</p>
+</div>
 
 <div class="grid">
-  <div class="card">
-    <img src="nl.webp" alt="Winter Northern Lights painting in a black frame">
-    <div class="body">
-      <h2>Winter Northern Lights</h2>
-      <div class="meta">Acrylic on canvas · 16 × 20 in · Painted Dec 26, 2026</div>
-      <div class="price">$5</div>
-      <a class="btn" href="https://www.facebook.com/marketplace/item/2597041660761747" target="_blank" rel="noopener">Buy on Facebook Marketplace</a>
-    </div>
+  <div class="work">
+    <img src="nl.webp" alt="Winter Northern Lights, framed">
+    <h3>Winter Northern Lights</h3>
+    <div class="meta">Acrylic on canvas · 16 × 20 in<br>2026</div>
+    <div class="price">$5</div>
+    <a class="btn" href="https://www.facebook.com/marketplace/item/2597041660761747" target="_blank" rel="noopener">Purchase</a>
   </div>
-
-  <div class="card">
-    <img src="beach.webp" alt="Beach Waves painting in a black frame">
-    <div class="body">
-      <h2>Beach Waves</h2>
-      <div class="meta">Acrylic on canvas · 16 × 20 in · Painted Dec 28, 2026</div>
-      <div class="price">$5</div>
-      <a class="btn" href="https://www.facebook.com/marketplace/item/2226894441533565" target="_blank" rel="noopener">Buy on Facebook Marketplace</a>
-    </div>
+  <div class="work">
+    <img src="beach.webp" alt="Beach Waves, framed">
+    <h3>Beach Waves</h3>
+    <div class="meta">Acrylic on canvas · 16 × 20 in<br>2026</div>
+    <div class="price">$5</div>
+    <a class="btn" href="https://www.facebook.com/marketplace/item/2226894441533565" target="_blank" rel="noopener">Purchase</a>
   </div>
-
-  <div class="card">
-    <img src="cliff.webp" alt="The Cliff Tree oil pastel painting in a black frame">
-    <div class="body">
-      <h2>The Cliff Tree</h2>
-      <div class="meta">Oil pastel on paper · Painted Dec 28, 2026</div>
-      <div class="price">$5</div>
-      <a class="btn alt" href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">Ask me on YouTube</a>
-    </div>
+  <div class="work">
+    <img src="cliff.webp" alt="The Cliff Tree, framed">
+    <h3>The Cliff Tree</h3>
+    <div class="meta">Oil pastel on paper<br>2026</div>
+    <div class="price">$5</div>
+    <a class="btn" href="mailto:123saurabhk@gmail.com?subject=Enquiry: The Cliff Tree">Enquire</a>
   </div>
-
-  <div class="card">
-    <img src="aurora.webp" alt="Aurora in My Sketchbook painting in a black frame">
-    <div class="body">
-      <h2>Aurora in My Sketchbook</h2>
-      <div class="meta">Acrylic on paper · Painted Dec 28, 2026</div>
-      <div class="price">$5</div>
-      <a class="btn alt" href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">Ask me on YouTube</a>
-    </div>
+  <div class="work">
+    <img src="aurora.webp" alt="Aurora in My Sketchbook, framed">
+    <h3>Aurora in My Sketchbook</h3>
+    <div class="meta">Acrylic on paper<br>2026</div>
+    <div class="price">$5</div>
+    <a class="btn" href="mailto:123saurabhk@gmail.com?subject=Enquiry: Aurora in My Sketchbook">Enquire</a>
   </div>
 </div>
 
+<div class="about" id="about">
+  <div class="section-head">
+    <div class="rule"></div>
+    <h2>About the Artist</h2>
+  </div>
+  <p>Saurabh Kulkarni paints night skies, moons, seas and solitary trees from Richardson, Texas. Working in acrylic and oil pastel, he films every painting from blank page to final stroke, so each work arrives with its own story of how it came to be.</p>
+  <p class="sig">— Canvas Tales by S</p>
+</div>
+
 <footer>
-  Watch how each painting was made on YouTube:
-  <a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">Canvas Tales by S</a><br>
-  Pickup in Richardson, TX 75080 · Every painting is the original, signed by the artist.
+  <div>© 2026 Canvas Tales by S · Richardson, Texas</div>
+  <div><a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">Watch the paintings being made</a></div>
 </footer>
+
 </body>
 </html>
