@@ -3,65 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Original Paintings — Canvas Tales by S</title>
+<title>Buy Original Art Online — Canvas Tales by S</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="announce">Original paintings · Painted on camera · Shipped by the artist</div>
 <div class="topbar">
-  <a class="brand" href="index.html">Canvas Tales<small>by S</small></a>
+  <a class="brand" href="index.html">CANVAS TALES <span>by S</span></a>
   <nav>
-    <a href="shop.html">Shop</a>
+    <a href="shop.html">Buy Art</a>
+    <a href="artist.html">Artist</a>
     <a href="about.html">About</a>
     <a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">YouTube</a>
     <a class="cartlink" href="cart.html">Cart (<span id="cartcount">0</span>)</a>
   </nav>
 </div>
+<div class="cats">
+  <a href="shop.html">All Artworks</a>
+  <a href="shop.html#paintings">Paintings</a>
+  <a href="shop.html#oilpastel">Oil Pastel</a>
+  <a href="shop.html#paper">Works on Paper</a>
+  <a href="artist.html">Meet the Artist</a>
+</div>
 
 <section class="hero">
-  <img src="cliff.webp" alt="The Cliff Tree, framed">
-  <div>
-    <div class="kicker">Featured Work</div>
-    <h1>The Cliff Tree</h1>
-    <div class="plate">Oil pastel on paper · Sketchbook page<br>Painted December 28, 2026 · Richardson, Texas</div>
-    <div class="price">$5.00</div>
-    <button class="btn solid" onclick="addToCart('cliff')">Add to Cart</button>
-    <a class="btn" href="shop.html">View All Works</a>
+  <div class="left">
+    <h1>Buy original art, painted on camera</h1>
+    <p>Every painting in this gallery is an original by Saurabh Kulkarni, and every one was filmed from the first stroke to the last, so you can watch your painting come to life before it ships to you.</p>
+    <div><a class="btn solid" href="shop.html">Browse Artworks</a> <a class="btn" href="artist.html">Meet the Artist</a></div>
   </div>
+  <div class="right"><img src="cliff.webp" alt="The Cliff Tree"></div>
 </section>
-<div class="section-head"><div class="rule"></div><h2>Selected Works</h2><p>Each painting is an original, one of a kind. When it sells, it is gone.</p></div>
+<div class="trust">
+  <div><b>Secure payment</b><span>Card payment on a protected checkout page</span></div>
+  <div><b>Insured shipping</b><span>Packed flat, protected, tracked to your door</span></div>
+  <div><b>Certificate of authenticity</b><span>Signed by the artist with every original</span></div>
+  <div><b>Direct from the studio</b><span>No middlemen, the artist ships it himself</span></div>
+</div>
+<div class="section-head"><h2>Browse by medium</h2><p>Find the piece that belongs on your wall.</p></div>
+<div class="tile-row">
+  <a class="tile" href="shop.html#paintings"><h3>Paintings</h3><p>Acrylic on canvas: northern lights, seas and night skies.</p></a>
+  <a class="tile" href="shop.html#oilpastel"><h3>Oil Pastel</h3><p>The artist’s first medium: soft blends, glowing moons.</p></a>
+  <a class="tile" href="shop.html#paper"><h3>Works on Paper</h3><p>Sketchbook originals, shipped flat and ready to frame.</p></a>
+</div>
+<div class="section-head"><h2>Featured artworks</h2><p>New originals, fresh from the easel.</p></div>
 <div class="grid">
   <div class="work">
-    <a href="product-nl.html"><img src="nl.webp" alt="Winter Northern Lights, framed"></a>
-    <h3><a href="product-nl.html">Winter Northern Lights</a></h3>
-    <div class="meta">Acrylic on canvas · 16 × 20 in<br>2026</div>
+    <a href="product-nl.html"><img src="nl.webp" alt="Winter Northern Lights"></a>
+    <div class="title"><a href="product-nl.html">Winter Northern Lights</a></div>
+    <div class="artist">Saurabh Kulkarni, United States</div>
+    <div class="meta">Acrylic on canvas · 16 × 20 in · 2026</div>
     <div class="price">$5.00</div>
-    <button class="btn" onclick="addToCart('nl')">Add to Cart</button>
+    <button class="btn small" onclick="addToCart('nl')">Add to Cart</button>
   </div>
   <div class="work">
-    <a href="product-beach.html"><img src="beach.webp" alt="Beach Waves, framed"></a>
-    <h3><a href="product-beach.html">Beach Waves</a></h3>
-    <div class="meta">Acrylic on canvas · 16 × 20 in<br>2026</div>
+    <a href="product-beach.html"><img src="beach.webp" alt="Beach Waves"></a>
+    <div class="title"><a href="product-beach.html">Beach Waves</a></div>
+    <div class="artist">Saurabh Kulkarni, United States</div>
+    <div class="meta">Acrylic on canvas · 16 × 20 in · 2026</div>
     <div class="price">$5.00</div>
-    <button class="btn" onclick="addToCart('beach')">Add to Cart</button>
+    <button class="btn small" onclick="addToCart('beach')">Add to Cart</button>
   </div>
   <div class="work">
-    <a href="product-cliff.html"><img src="cliff.webp" alt="The Cliff Tree, framed"></a>
-    <h3><a href="product-cliff.html">The Cliff Tree</a></h3>
-    <div class="meta">Oil pastel on paper · Sketchbook page<br>2026</div>
+    <a href="product-cliff.html"><img src="cliff.webp" alt="The Cliff Tree"></a>
+    <div class="title"><a href="product-cliff.html">The Cliff Tree</a></div>
+    <div class="artist">Saurabh Kulkarni, United States</div>
+    <div class="meta">Oil pastel on paper · Sketchbook page · 2026</div>
     <div class="price">$5.00</div>
-    <button class="btn" onclick="addToCart('cliff')">Add to Cart</button>
+    <button class="btn small" onclick="addToCart('cliff')">Add to Cart</button>
   </div>
   <div class="work">
-    <a href="product-aurora.html"><img src="aurora.webp" alt="Aurora in My Sketchbook, framed"></a>
-    <h3><a href="product-aurora.html">Aurora in My Sketchbook</a></h3>
-    <div class="meta">Acrylic on paper · Sketchbook page<br>2026</div>
+    <a href="product-aurora.html"><img src="aurora.webp" alt="Aurora in My Sketchbook"></a>
+    <div class="title"><a href="product-aurora.html">Aurora in My Sketchbook</a></div>
+    <div class="artist">Saurabh Kulkarni, United States</div>
+    <div class="meta">Acrylic on paper · Sketchbook page · 2026</div>
     <div class="price">$5.00</div>
-    <button class="btn" onclick="addToCart('aurora')">Add to Cart</button>
+    <button class="btn small" onclick="addToCart('aurora')">Add to Cart</button>
   </div></div>
+<div class="artist-band"><div class="artist-inner">
+  <img src="cliff.webp" alt="The Cliff Tree">
+  <div><h2>Saurabh Kulkarni</h2>
+  <p>An artist in Richardson, Texas, painting night skies, moons, seas and solitary trees in acrylic and oil pastel. His channel, Canvas Tales by S, films every painting end to end, and collectors here buy the very piece they watched being made.</p>
+  <a class="btn" href="artist.html">Discover the Artist</a></div>
+</div></div>
+<div class="editorial">
+  <h2>Why buy original art here</h2>
+  <p>An original is one of a kind. The painting you see is the painting that ships, brush marks, texture and all, signed by the artist and accompanied by its certificate of authenticity. Because every work is filmed as it is made, its story is documented from blank page to final stroke.</p>
+  <h2>How buying works</h2>
+  <p>Add a painting to your cart, choose standard or expedited shipping at checkout, or pick it up free in Richardson, and pay securely by card. Your painting is packed flat and protected, and ships within three business days.</p>
+</div>
 
 <footer>
-  <div>© 2026 Canvas Tales by S · Richardson, Texas</div>
-  <div><a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">Watch the paintings being made</a></div>
+  <div class="cols">
+    <div><h4>Buy</h4><a href="shop.html">All artworks</a><a href="shop.html#paintings">Paintings</a><a href="shop.html#oilpastel">Oil pastel</a><a href="cart.html">Your cart</a></div>
+    <div><h4>About</h4><a href="artist.html">The artist</a><a href="about.html">Our story</a><a href="https://www.youtube.com/@saurabhkulkarni2177" target="_blank" rel="noopener">Watch on YouTube</a></div>
+    <div><h4>Help</h4><a href="checkout.html">Shipping &amp; checkout</a><a href="mailto:123saurabhk@gmail.com">Contact the artist</a></div>
+  </div>
+  <div class="fine"><div>© 2026 Canvas Tales by S · Richardson, Texas, United States</div><div>Every artwork is an original and one of a kind</div></div>
 </footer>
 <script src="store.js"></script>
 </body>
