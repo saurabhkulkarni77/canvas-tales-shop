@@ -97,16 +97,16 @@ def head(title):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} — Canvas Tales by S</title>
+<title>{title} — Canvas Tales Studio</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="announce">Original paintings · Painted on camera · Shipped by the artist</div>
+<div class="announce">Original paintings · Painted on camera · Shipped by the studio</div>
 <div class="topbar">
-  <a class="brand" href="index.html">CANVAS TALES <span>by S</span></a>
+  <a class="brand" href="index.html">CANVAS TALES <span>STUDIO</span></a>
   <nav>
     <a href="shop.html">Buy Art</a>
-    <a href="artist.html">Artist</a>
+    <a href="artist.html">Studio</a>
     <a href="about.html">About</a>
     <a href="https://www.youtube.com/@canvastalesbys" target="_blank" rel="noopener">YouTube</a>
   </nav>
@@ -116,17 +116,17 @@ def head(title):
   <a href="shop.html#paintings">Paintings</a>
   <a href="shop.html#oilpastel">Oil Pastel</a>
   <a href="shop.html#paper">Works on Paper</a>
-  <a href="artist.html">Meet the Artist</a>
+  <a href="artist.html">Meet the Studio</a>
 </div>
 """
 FOOT = """
 <footer>
   <div class="cols">
     <div><h4>Buy</h4><a href="shop.html">All artworks</a><a href="shop.html#paintings">Paintings</a><a href="shop.html#oilpastel">Oil pastel</a><a href="about.html">How buying works</a></div>
-    <div><h4>About</h4><a href="artist.html">The artist</a><a href="about.html">Our story</a><a href="https://www.youtube.com/@canvastalesbys" target="_blank" rel="noopener">Watch on YouTube</a></div>
-    <div><h4>Help</h4><a href="about.html">How buying works</a><a href="mailto:123saurabhk@gmail.com">Contact the artist</a></div>
+    <div><h4>About</h4><a href="artist.html">The studio</a><a href="about.html">Our story</a><a href="https://www.youtube.com/@canvastalesbys" target="_blank" rel="noopener">Watch on YouTube</a></div>
+    <div><h4>Help</h4><a href="about.html">How buying works</a><a href="mailto:123saurabhk@gmail.com">Contact the studio</a></div>
   </div>
-  <div class="fine"><div>© 2026 Canvas Tales by S · Richardson, Texas, United States</div><div>Every artwork is an original and one of a kind</div></div>
+  <div class="fine"><div>© 2026 Canvas Tales Studio</div><div>Every artwork is an original and one of a kind</div></div>
 </footer>
 </body>
 </html>
@@ -134,14 +134,14 @@ FOOT = """
 def money(c): return f"${c/100:.2f}"
 def enquire(p):
     subject = urllib.parse.quote(f"Enquiry: {p['name']}")
-    body = urllib.parse.quote(f"Hi Saurabh, I am interested in your painting '{p['name']}' ($5). Please let me know how to buy it.")
+    body = urllib.parse.quote(f"Hi Canvas Tales Studio, I am interested in your painting '{p['name']}' ($5). Please let me know how to buy it.")
     return f"mailto:123saurabhk@gmail.com?subject={subject}&body={body}"
 def card(p):
     return f"""
   <div class="work">
     <a href="product-{p['id']}.html"><img src="{p['img']}" alt="{p['name']}"></a>
     <div class="title"><a href="product-{p['id']}.html">{p['name']}</a></div>
-    <div class="artist">Saurabh Kulkarni, United States</div>
+    <div class="artist">Canvas Tales Studio</div>
     <div class="meta">{p['medium']} · {p['size']} · {p['year']}</div>
     <div class="price">{money(p['price'])}</div>
     <a class="btn small" href="{enquire(p)}">Enquire</a>
@@ -151,40 +151,40 @@ index = head('Buy Original Art Online') + f"""
 <section class="hero">
   <div class="left">
     <h1>Buy original art, painted on camera</h1>
-    <p>Every painting in this gallery is an original by Saurabh Kulkarni, and every one was filmed from the first stroke to the last, so you can watch your painting come to life before it ships to you.</p>
-    <div><a class="btn solid" href="shop.html">Browse Artworks</a> <a class="btn" href="artist.html">Meet the Artist</a></div>
+    <p>Every painting in this gallery is an original from Canvas Tales Studio, and every one was filmed from the first stroke to the last, so you can watch your painting come to life before it ships to you.</p>
+    <div><a class="btn solid" href="shop.html">Browse Artworks</a> <a class="btn" href="artist.html">Meet the Studio</a></div>
   </div>
   <div class="right"><img src="{feat['img']}" alt="{feat['name']}"></div>
 </section>
 <div class="trust">
-  <div><b>Sold by enquiry</b><span>Email the artist, he replies personally with how to buy</span></div>
+  <div><b>Sold by enquiry</b><span>Email the studio, get a personal reply with how to buy</span></div>
   <div><b>Free shipping</b><span>Via Pirate Ship (USPS or UPS), tracked to your door</span></div>
-  <div><b>Certificate of authenticity</b><span>Signed by the artist with every original</span></div>
-  <div><b>Direct from the studio</b><span>No middlemen, the artist ships it himself</span></div>
+  <div><b>Certificate of authenticity</b><span>Signed and included with every original</span></div>
+  <div><b>Direct from the studio</b><span>No middlemen, shipped by the studio itself</span></div>
 </div>
 <div class="section-head"><h2>Browse by medium</h2><p>Find the piece that belongs on your wall.</p></div>
 <div class="tile-row">
   <a class="tile" href="shop.html#paintings"><h3>Paintings</h3><p>Acrylic on canvas: northern lights, seas and night skies.</p></a>
-  <a class="tile" href="shop.html#oilpastel"><h3>Oil Pastel</h3><p>The artist\u2019s first medium: soft blends, glowing moons.</p></a>
+  <a class="tile" href="shop.html#oilpastel"><h3>Oil Pastel</h3><p>The studio\u2019s first medium: soft blends, glowing moons.</p></a>
   <a class="tile" href="shop.html#paper"><h3>Works on Paper</h3><p>Sketchbook originals, shipped flat and ready to frame.</p></a>
 </div>
 <div class="section-head"><h2>Featured artworks</h2><p>New originals, fresh from the easel.</p></div>
 <div class="grid">{''.join(card(p) for p in PRODUCTS)}</div>
 <div class="artist-band"><div class="artist-inner">
   <img src="cliff.webp" alt="The Cliff Tree">
-  <div><h2>Saurabh Kulkarni</h2>
-  <p>An artist in Richardson, Texas, painting night skies, moons, seas and solitary trees in acrylic and oil pastel. His channel, Canvas Tales by S, films every painting end to end, and collectors here buy the very piece they watched being made.</p>
-  <a class="btn" href="artist.html">Discover the Artist</a></div>
+  <div><h2>Canvas Tales Studio</h2>
+  <p>A small studio painting night skies, moons, seas and solitary trees in acrylic and oil pastel. The studio\u2019s YouTube channel films every painting end to end, and collectors here buy the very piece they watched being made.</p>
+  <a class="btn" href="artist.html">Discover the Studio</a></div>
 </div></div>
 <div class="editorial">
   <h2>Why buy original art here</h2>
   <p>An original is one of a kind. The painting you see is the painting that ships, brush marks, texture and all, signed by the artist and accompanied by its certificate of authenticity. Because every work is filmed as it is made, its story is documented from blank page to final stroke.</p>
   <h2>How buying works</h2>
-  <p>Paintings are sold by enquiry for now. Tap Enquire on any painting and your email app opens with a message to the artist, ready to send. Saurabh replies personally with how to pay and how to get the painting to you. Shipping is free: our partner Pirate Ship (USPS or UPS) carries it with tracking, or you can pick it up free in Richardson. Your painting is packed flat and protected, and ships within three business days of payment.</p>
+  <p>Paintings are sold by enquiry for now. Tap Enquire on any painting and your email app opens with a message to the studio, ready to send. The studio replies personally with how to pay and how to get the painting to you. Shipping is free: our partner Pirate Ship (USPS or UPS) carries it with tracking, or you can pick it up free in Richardson. Your painting is packed flat and protected, and ships within three business days of payment.</p>
 </div>
 """ + FOOT
 shop = head('Buy Art Online') + f"""
-<div class="section-head"><h2>All artworks</h2><p>Original paintings and works on paper by Saurabh Kulkarni.</p></div>
+<div class="section-head"><h2>All artworks</h2><p>Original paintings and works on paper by Canvas Tales Studio.</p></div>
 <div class="grid">{''.join(card(p) for p in PRODUCTS)}</div>
 <div class="section-head" id="paintings"><h2>Paintings</h2></div>
 <div class="grid">{''.join(card(p) for p in PRODUCTS if p['cat']=='Paintings')}</div>
@@ -200,32 +200,32 @@ for p in PRODUCTS:
   <img src="{p['img']}" alt="{p['name']}">
   <div>
     <h1>{p['name']}</h1>
-    <div class="artist">Saurabh Kulkarni, United States</div>
+    <div class="artist">Canvas Tales Studio</div>
     <div class="meta">{p['medium']}<br>{p['size']} · {p['year']}<br>Original artwork, one of a kind</div>
     <p class="story">{p['desc']}</p>
     <div class="price">{money(p['price'])}</div>
     <a class="btn solid" href="{enquire(p)}">Enquire</a>
     <a class="btn" href="shop.html">Back to All Artworks</a>
-    <div class="assure">✓ Sold by enquiry for now — email the artist and he replies with how to buy<br>✓ Signed by the artist, with certificate of authenticity<br>✓ Free shipping via Pirate Ship (USPS or UPS), tracking included<br>✓ Ships flat and protected within 3 business days<br>✓ Free pickup in Richardson, TX</div>
+    <div class="assure">✓ Sold by enquiry for now — email the studio and get a reply with how to buy<br>✓ Signed, with certificate of authenticity<br>✓ Free shipping via Pirate Ship (USPS or UPS), tracking included<br>✓ Ships flat and protected within 3 business days<br>✓ Free pickup in Richardson, TX</div>
   </div>
 </div>
 """ + FOOT
-pages['artist.html'] = head('Saurabh Kulkarni, Artist') + """
-<div class="section-head"><h2>Saurabh Kulkarni</h2><p>Richardson, Texas, United States</p></div>
+pages['artist.html'] = head('The Studio') + """
+<div class="section-head"><h2>Canvas Tales Studio</h2><p>Original paintings, painted on camera</p></div>
 <div class="artist-inner" style="padding-top:26px;">
   <img src="aurora.webp" alt="Aurora in My Sketchbook">
   <div><h2>Night skies, painted live</h2>
-  <p>Saurabh Kulkarni paints night skies, moons, seas and solitary trees. Oil pastel is his first medium, learned over years of practice; acrylic is his newest, and his channel Canvas Tales by S documents the learning in public, one painting at a time.</p>
+  <p>Canvas Tales Studio paints night skies, moons, seas and solitary trees. Oil pastel is the studio\u2019s first medium, learned over years of practice; acrylic is its newest, and the studio\u2019s YouTube channel documents the learning in public, one painting at a time.</p>
   <p style="margin-top:14px;">Every work in this gallery was filmed from blank page to final stroke. When you buy one, you are buying the exact piece from the video.</p>
-  <a class="btn solid" href="shop.html">See His Artworks</a></div>
+  <a class="btn solid" href="shop.html">See the Artworks</a></div>
 </div>
-<div class="section-head"><h2>His artworks</h2></div>
+<div class="section-head"><h2>The artworks</h2></div>
 """ + f'<div class="grid">{"".join(card(p) for p in PRODUCTS)}</div>' + FOOT
 pages['about.html'] = head('About') + """
-<div class="section-head"><h2>About Canvas Tales by S</h2></div>
+<div class="section-head"><h2>About Canvas Tales Studio</h2></div>
 <div class="wrap">
-  <p style="line-height:1.85; color:#333;">Canvas Tales by S is the online gallery of Saurabh Kulkarni, an artist based in Richardson, Texas. The gallery sells only originals: acrylic paintings, oil pastels and works on paper, each one filmed as it was made and shipped by the artist himself.</p>
-  <p style="line-height:1.85; color:#333; margin-top:16px;">For collectors, paintings are sold by enquiry for now: email the artist from any painting page and he replies personally with payment details. Every artwork comes with insured and tracked shipping and a signed certificate of authenticity. For the curious, every painting\u2019s making-of video lives on the Canvas Tales by S YouTube channel.</p>
+  <p style="line-height:1.85; color:#333;">Canvas Tales Studio is an online gallery of original art based in Richardson, Texas. The gallery sells only originals: acrylic paintings, oil pastels and works on paper, each one filmed as it was made and shipped by the studio itself.</p>
+  <p style="line-height:1.85; color:#333; margin-top:16px;">For collectors, paintings are sold by enquiry for now: email the studio from any painting page and get a personal reply with payment details. Every artwork comes with insured and tracked shipping and a signed certificate of authenticity. For the curious, every painting\u2019s making-of video lives on the studio\u2019s YouTube channel.</p>
 </div>
 """ + FOOT
 with open(os.path.join(OUT, 'style.css'), 'w') as f: f.write(CSS)
