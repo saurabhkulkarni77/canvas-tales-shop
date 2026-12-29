@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Snow Tree — Canvas Tales by S</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announce">Live auctions · Every painting starts at $5 · Painted on camera</div>
+<div class="topbar">
+  <a class="brand" href="index.html">CANVAS TALES <span>by S</span></a>
+  <nav>
+    <a href="shop.html">Auctions</a>
+    <a href="artist.html">Artist</a>
+    <a href="about.html">About</a>
+    <a href="https://www.youtube.com/@canvastalesbys" target="_blank" rel="noopener">YouTube</a>
+  </nav>
+</div>
+<div class="cats">
+  <a href="shop.html">All Artworks</a>
+  <a href="shop.html#paintings">Paintings</a>
+  <a href="shop.html#oilpastel">Oil Pastel</a>
+  <a href="shop.html#paper">Works on Paper</a>
+  <a href="artist.html">Meet the Artist</a>
+</div>
+
+<div class="pwrap">
+  <img src="snowtree.webp" alt="The Snow Tree">
+  <div>
+    <h1>The Snow Tree</h1>
+    <div class="artist">Saurabh Kulkarni, United States</div>
+    <div class="meta">Work on paper<br>Two panel page · 2026<br>Original artwork, one of a kind</div>
+    <p class="story">A snow covered tree under a green aurora sky, a tiny cabin at its side, and moonlight running down a still lake. Painted December 29, 2026, and filmed from first stroke to last. Ships flat, ready to frame.</p>
+    <div class="bidpanel" data-auction="snowtree">
+      <div class="cur" data-bid>Starting bid $5.00</div>
+      <div class="sub"><span data-bids>No bids yet</span> · <span data-status>Live</span> · Ends in <span class="count" data-count>…</span></div>
+      <form data-bidform>
+        <label>Your name</label><input type="text" name="name" required autocomplete="name">
+        <label>Email</label><input type="email" name="email" required autocomplete="email">
+        <label>Your bid (USD)</label><input type="number" name="amount" min="5" step="1" required data-amount>
+        <button type="submit" class="btn solid" style="margin-top:4px;">Place Bid</button>
+        <div class="bidmsg" data-msg></div>
+      </form>
+      <div style="border-top:1px solid #e6e6e6; margin-top:18px; padding-top:16px;">
+        <div style="font-size:1.05rem; font-weight:700;">or Buy Now — $25.00</div>
+        <p style="color:#666; font-size:.88rem; line-height:1.6; margin-top:4px;">Skip the auction: buy it now for $25.00 and this painting's auction ends immediately. A payment link will be emailed to you.</p>
+        <form data-buynowform>
+          <label>Your name</label><input type="text" name="name" required autocomplete="name">
+          <label>Email</label><input type="email" name="email" required autocomplete="email">
+          <button type="submit" class="btn" style="margin-top:4px;">Buy Now — $25</button>
+          <div class="bidmsg" data-bnmsg></div>
+        </form>
+      </div>
+    </div>
+    <a class="btn" href="shop.html">Back to All Auctions</a>
+    <div class="assure">✓ Signed by the artist, with certificate of authenticity<br>✓ The winner is emailed a payment link when the auction ends<br>✓ Buy Now at $25 ends the auction instantly; the buyer is emailed a payment link<br>✓ Free shipping via Pirate Ship (USPS or UPS), tracking included<br>✓ Ships flat and protected within 3 business days of payment<br>✓ Free pickup in Richardson, TX</div>
+  </div>
+</div>
+
+<footer>
+  <div class="cols">
+    <div><h4>Auctions</h4><a href="shop.html">All artworks</a><a href="shop.html#paintings">Paintings</a><a href="shop.html#oilpastel">Oil pastel</a><a href="shop.html#paper">Works on paper</a></div>
+    <div><h4>About</h4><a href="artist.html">The artist</a><a href="about.html">Our story</a><a href="https://www.youtube.com/@canvastalesbys" target="_blank" rel="noopener">Watch on YouTube</a></div>
+    <div><h4>Help</h4><a href="about.html#how">How bidding works</a><a href="mailto:123saurabhk@gmail.com">Contact the artist</a></div>
+  </div>
+  <div class="fine"><div>© 2026 Canvas Tales by S · Richardson, Texas, United States</div><div>Every artwork is an original and one of a kind</div></div>
+</footer>
+<script src="auction.js"></script>
+</body>
+</html>
