@@ -1,6 +1,6 @@
 
 const PRODUCTS = [{"id": "nl", "name": "Winter Northern Lights", "price": 500, "img": "nl.webp", "medium": "Acrylic on canvas", "size": "16 \u00d7 20 in"}, {"id": "beach", "name": "Beach Waves", "price": 500, "img": "beach.webp", "medium": "Acrylic on canvas", "size": "16 \u00d7 20 in"}, {"id": "cliff", "name": "The Cliff Tree", "price": 500, "img": "cliff.webp", "medium": "Oil pastel on paper", "size": "Sketchbook page"}, {"id": "aurora", "name": "Aurora in My Sketchbook", "price": 500, "img": "aurora.webp", "medium": "Acrylic on paper", "size": "Sketchbook page"}];
-const SHIPPING = { standard: 999, expedited: 2499, pickup: 0 };
+const SHIPPING = { partner: 0, pickup: 0 };
 const CHECKOUT_API = "";
 function money(c){ return "$" + (c/100).toFixed(2); }
 function findP(id){ return PRODUCTS.find(x=>x.id===id); }

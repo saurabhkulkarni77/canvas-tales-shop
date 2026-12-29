@@ -156,7 +156,7 @@ index = head('Buy Original Art Online') + f"""
 </section>
 <div class="trust">
   <div><b>Secure payment</b><span>Card payment on a protected checkout page</span></div>
-  <div><b>Insured shipping</b><span>Packed flat, protected, tracked to your door</span></div>
+  <div><b>Free shipping</b><span>Via Pirate Ship (USPS or UPS), tracked to your door</span></div>
   <div><b>Certificate of authenticity</b><span>Signed by the artist with every original</span></div>
   <div><b>Direct from the studio</b><span>No middlemen, the artist ships it himself</span></div>
 </div>
@@ -178,7 +178,7 @@ index = head('Buy Original Art Online') + f"""
   <h2>Why buy original art here</h2>
   <p>An original is one of a kind. The painting you see is the painting that ships, brush marks, texture and all, signed by the artist and accompanied by its certificate of authenticity. Because every work is filmed as it is made, its story is documented from blank page to final stroke.</p>
   <h2>How buying works</h2>
-  <p>Add a painting to your cart, choose standard or expedited shipping at checkout, or pick it up free in Richardson, and pay securely by card. Your painting is packed flat and protected, and ships within three business days.</p>
+  <p>Add a painting to your cart and pay securely by card. Shipping is free: our partner Pirate Ship (USPS or UPS) carries it with tracking, or you can pick it up free in Richardson. Your painting is packed flat and protected, and ships within three business days.</p>
 </div>
 """ + FOOT
 shop = head('Buy Art Online') + f"""
@@ -204,7 +204,7 @@ for p in PRODUCTS:
     <div class="price">{money(p['price'])}</div>
     <button class="btn solid" onclick="addToCart('{p['id']}')">Add to Cart</button>
     <a class="btn" href="shop.html">Back to All Artworks</a>
-    <div class="assure">✓ Signed by the artist, with certificate of authenticity<br>✓ Ships flat and protected within 3 business days<br>✓ Free pickup in Richardson, TX</div>
+    <div class="assure">✓ Signed by the artist, with certificate of authenticity<br>✓ Free shipping via Pirate Ship (USPS or UPS), tracking included<br>✓ Ships flat and protected within 3 business days<br>✓ Free pickup in Richardson, TX</div>
   </div>
 </div>
 """ + FOOT
@@ -249,8 +249,7 @@ pages['checkout.html'] = head('Checkout') + """
     <label>ZIP code</label><input type="text" id="f-zip" required>
     <label>Delivery</label>
     <select id="f-ship">
-      <option value="standard">Standard shipping (3 to 5 business days) — $9.99</option>
-      <option value="expedited">Expedited shipping (1 to 2 business days) — $24.99</option>
+      <option value="partner">Shipped by our shipping partner Pirate Ship (USPS or UPS), tracking emailed to you — Free</option>
       <option value="pickup">Local pickup in Richardson, TX — Free</option>
     </select>
     <div class="totals" id="checkouttotals"></div>
