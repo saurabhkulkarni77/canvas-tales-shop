@@ -1,4 +1,4 @@
-import os, json
+import os, json, urllib.parse
 OUT = os.path.expanduser('~/workspace/canvas_tales_shop/site')
 os.makedirs(OUT, exist_ok=True)
 PRODUCTS = [
@@ -109,7 +109,6 @@ def head(title):
     <a href="artist.html">Artist</a>
     <a href="about.html">About</a>
     <a href="https://www.youtube.com/@canvastalesbys" target="_blank" rel="noopener">YouTube</a>
-    <a class="cartlink" href="cart.html">Cart (<span id="cartcount">0</span>)</a>
   </nav>
 </div>
 <div class="cats">
@@ -123,17 +122,20 @@ def head(title):
 FOOT = """
 <footer>
   <div class="cols">
-    <div><h4>Buy</h4><a href="shop.html">All artworks</a><a href="shop.html#paintings">Paintings</a><a href="shop.html#oilpastel">Oil pastel</a><a href="cart.html">Your cart</a></div>
+    <div><h4>Buy</h4><a href="shop.html">All artworks</a><a href="shop.html#paintings">Paintings</a><a href="shop.html#oilpastel">Oil pastel</a><a href="about.html">How buying works</a></div>
     <div><h4>About</h4><a href="artist.html">The artist</a><a href="about.html">Our story</a><a href="https://www.youtube.com/@canvastalesbys" target="_blank" rel="noopener">Watch on YouTube</a></div>
-    <div><h4>Help</h4><a href="checkout.html">Shipping &amp; checkout</a><a href="mailto:123saurabhk@gmail.com">Contact the artist</a></div>
+    <div><h4>Help</h4><a href="about.html">How buying works</a><a href="mailto:123saurabhk@gmail.com">Contact the artist</a></div>
   </div>
   <div class="fine"><div>© 2026 Canvas Tales by S · Richardson, Texas, United States</div><div>Every artwork is an original and one of a kind</div></div>
 </footer>
-<script src="store.js"></script>
 </body>
 </html>
 """
 def money(c): return f"${c/100:.2f}"
+def enquire(p):
+    subject = urllib.parse.quote(f"Enquiry: {p['name']}")
+    body = urllib.parse.quote(f"Hi Saurabh, I am interested in your painting '{p['name']}' ($5). Please let me know how to buy it.")
+    return f"mailto:123saurabhk@gmail.com?subject={subject}&body={body}"
 def card(p):
     return f"""
   <div class="work">
@@ -142,7 +144,7 @@ def card(p):
     <div class="artist">Saurabh Kulkarni, United States</div>
     <div class="meta">{p['medium']} · {p['size']} · {p['year']}</div>
     <div class="price">{money(p['price'])}</div>
-    <button class="btn small" onclick="addToCart('{p['id']}')">Add to Cart</button>
+    <a class="btn small" href="{enquire(p)}">Enquire</a>
   </div>"""
 feat = PRODUCTS[2]
 index = head('Buy Original Art Online') + f"""
@@ -155,7 +157,7 @@ index = head('Buy Original Art Online') + f"""
   <div class="right"><img src="{feat['img']}" alt="{feat['name']}"></div>
 </section>
 <div class="trust">
-  <div><b>Secure payment</b><span>Card payment on a protected checkout page</span></div>
+  <div><b>Sold by enquiry</b><span>Email the artist, he replies personally with how to buy</span></div>
   <div><b>Free shipping</b><span>Via Pirate Ship (USPS or UPS), tracked to your door</span></div>
   <div><b>Certificate of authenticity</b><span>Signed by the artist with every original</span></div>
   <div><b>Direct from the studio</b><span>No middlemen, the artist ships it himself</span></div>
@@ -178,7 +180,7 @@ index = head('Buy Original Art Online') + f"""
   <h2>Why buy original art here</h2>
   <p>An original is one of a kind. The painting you see is the painting that ships, brush marks, texture and all, signed by the artist and accompanied by its certificate of authenticity. Because every work is filmed as it is made, its story is documented from blank page to final stroke.</p>
   <h2>How buying works</h2>
-  <p>Add a painting to your cart and pay securely by card. Shipping is free: our partner Pirate Ship (USPS or UPS) carries it with tracking, or you can pick it up free in Richardson. Your painting is packed flat and protected, and ships within three business days.</p>
+  <p>Paintings are sold by enquiry for now. Tap Enquire on any painting and your email app opens with a message to the artist, ready to send. Saurabh replies personally with how to pay and how to get the painting to you. Shipping is free: our partner Pirate Ship (USPS or UPS) carries it with tracking, or you can pick it up free in Richardson. Your painting is packed flat and protected, and ships within three business days of payment.</p>
 </div>
 """ + FOOT
 shop = head('Buy Art Online') + f"""
@@ -202,9 +204,9 @@ for p in PRODUCTS:
     <div class="meta">{p['medium']}<br>{p['size']} · {p['year']}<br>Original artwork, one of a kind</div>
     <p class="story">{p['desc']}</p>
     <div class="price">{money(p['price'])}</div>
-    <button class="btn solid" onclick="addToCart('{p['id']}')">Add to Cart</button>
+    <a class="btn solid" href="{enquire(p)}">Enquire</a>
     <a class="btn" href="shop.html">Back to All Artworks</a>
-    <div class="assure">✓ Signed by the artist, with certificate of authenticity<br>✓ Free shipping via Pirate Ship (USPS or UPS), tracking included<br>✓ Ships flat and protected within 3 business days<br>✓ Free pickup in Richardson, TX</div>
+    <div class="assure">✓ Sold by enquiry for now — email the artist and he replies with how to buy<br>✓ Signed by the artist, with certificate of authenticity<br>✓ Free shipping via Pirate Ship (USPS or UPS), tracking included<br>✓ Ships flat and protected within 3 business days<br>✓ Free pickup in Richardson, TX</div>
   </div>
 </div>
 """ + FOOT
@@ -223,46 +225,8 @@ pages['about.html'] = head('About') + """
 <div class="section-head"><h2>About Canvas Tales by S</h2></div>
 <div class="wrap">
   <p style="line-height:1.85; color:#333;">Canvas Tales by S is the online gallery of Saurabh Kulkarni, an artist based in Richardson, Texas. The gallery sells only originals: acrylic paintings, oil pastels and works on paper, each one filmed as it was made and shipped by the artist himself.</p>
-  <p style="line-height:1.85; color:#333; margin-top:16px;">For collectors, we offer secure card payment, insured and tracked shipping, and a signed certificate of authenticity with every artwork. For the curious, every painting\u2019s making-of video lives on the Canvas Tales by S YouTube channel.</p>
+  <p style="line-height:1.85; color:#333; margin-top:16px;">For collectors, paintings are sold by enquiry for now: email the artist from any painting page and he replies personally with payment details. Every artwork comes with insured and tracked shipping and a signed certificate of authenticity. For the curious, every painting\u2019s making-of video lives on the Canvas Tales by S YouTube channel.</p>
 </div>
-""" + FOOT
-pages['cart.html'] = head('Your Cart') + """
-<div class="section-head"><h2>Your cart</h2></div>
-<div class="wrap">
-  <div id="cartbox"></div>
-  <div style="text-align:right; margin-top:26px;">
-    <a class="btn" href="shop.html">Continue Shopping</a>
-    <a class="btn solid" href="checkout.html">Proceed to Checkout</a>
-  </div>
-</div>
-""" + FOOT
-pages['checkout.html'] = head('Checkout') + """
-<div class="section-head"><h2>Checkout</h2><p>Shipping is calculated below. Card payment opens on Stripe\u2019s secure page.</p></div>
-<div class="wrap">
-  <div id="checkoutbox"></div>
-  <form id="shipform" style="margin-top:30px;">
-    <label>Full name</label><input type="text" id="f-name" required>
-    <label>Email</label><input type="email" id="f-email" required>
-    <label>Street address</label><input type="text" id="f-addr" required>
-    <label>City</label><input type="text" id="f-city" required>
-    <label>State</label><input type="text" id="f-state" required>
-    <label>ZIP code</label><input type="text" id="f-zip" required>
-    <label>Delivery</label>
-    <select id="f-ship">
-      <option value="partner">Shipped by our shipping partner Pirate Ship (USPS or UPS), tracking emailed to you — Free</option>
-      <option value="pickup">Local pickup in Richardson, TX — Free</option>
-    </select>
-    <div class="totals" id="checkouttotals"></div>
-    <div style="text-align:right; margin-top:14px;">
-      <button type="submit" class="btn solid">Pay Securely</button>
-    </div>
-    <div class="note" id="paynote">Card checkout activates the moment the Stripe account is connected. Your cart and shipping are saved in this browser.</div>
-  </form>
-</div>
-""" + FOOT
-pages['success.html'] = head('Thank You') + """
-<div class="section-head center"><h2>Thank you</h2><p>Your order is confirmed. Your painting ships within 3 business days, and a receipt is on its way to your email.</p></div>
-<div class="wrap center"><a class="btn solid" href="shop.html">Continue Shopping</a></div>
 """ + FOOT
 with open(os.path.join(OUT, 'style.css'), 'w') as f: f.write(CSS)
 for name, html in pages.items():

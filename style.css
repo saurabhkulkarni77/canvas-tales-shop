@@ -8,6 +8,7 @@ a { color:inherit; }
 .brand span { font-weight:300; }
 nav a { font-size:.82rem; text-decoration:none; margin-left:24px; color:#111; }
 nav a:hover { text-decoration:underline; }
+.cartlink { border:1px solid #111; padding:8px 14px; border-radius:999px; }
 .cats { display:flex; gap:28px; padding:13px 4vw; border-bottom:1px solid #e6e6e6; font-size:.85rem; overflow-x:auto; white-space:nowrap; }
 .cats a { text-decoration:none; color:#333; }
 .cats a:hover { color:#000; text-decoration:underline; }
@@ -34,10 +35,7 @@ nav a:hover { text-decoration:underline; }
 .work .title a { text-decoration:none; }
 .work .artist { font-size:.9rem; color:#111; margin-top:3px; }
 .work .meta { font-size:.86rem; color:#777; margin-top:3px; line-height:1.55; }
-.auction-box { margin-top:10px; border:1px solid #e6e6e6; padding:12px 14px; background:#fdfdfd; }
-.auction-box .bid { font-size:1.05rem; font-weight:700; }
-.auction-box .sub { font-size:.84rem; color:#666; margin-top:3px; line-height:1.55; }
-.auction-box .count { font-variant-numeric:tabular-nums; font-weight:600; color:#111; }
+.work .price { font-size:1rem; font-weight:700; margin-top:7px; }
 .tile-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; max-width:1280px; margin:0 auto; padding:30px 4vw; }
 .tile { background:#f4f1ec; padding:34px 26px; text-decoration:none; }
 .tile h3 { font-size:1.25rem; margin-bottom:8px; }
@@ -56,18 +54,20 @@ nav a:hover { text-decoration:underline; }
 .pwrap .artist { font-size:1rem; margin-bottom:14px; }
 .pwrap .meta { color:#666; line-height:1.8; }
 .pwrap .story { line-height:1.8; color:#333; margin-top:16px; }
-.bidpanel { margin-top:22px; border:1px solid #111; padding:20px 22px; }
-.bidpanel .cur { font-size:1.5rem; font-weight:700; }
-.bidpanel .sub { color:#666; font-size:.9rem; margin-top:4px; line-height:1.6; }
-.bidpanel .count { font-variant-numeric:tabular-nums; font-weight:700; }
-.bidpanel form { margin-top:16px; }
-.bidmsg { margin-top:12px; font-size:.92rem; line-height:1.6; }
-.bidmsg.ok { color:#176b2c; }
-.bidmsg.err { color:#b00; }
+.pwrap .price { font-size:1.6rem; font-weight:700; margin-top:18px; }
 .pwrap .assure { margin-top:22px; border-top:1px solid #e6e6e6; padding-top:16px; color:#555; font-size:.9rem; line-height:1.9; }
 .wrap { max-width:860px; margin:0 auto; padding:20px 4vw 30px; }
-input[type=text], input[type=email], input[type=number] { width:100%; padding:11px; border:1px solid #ccc; background:#fff; font-size:.95rem; margin:6px 0 14px; border-radius:4px; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th, td { padding:14px 8px; border-bottom:1px solid #e6e6e6; text-align:left; vertical-align:middle; }
+th { font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:#888; }
+td img { width:64px; height:64px; object-fit:cover; }
+.totals { margin-top:22px; margin-left:auto; max-width:340px; line-height:2.1; }
+.totals .row { display:flex; justify-content:space-between; }
+.totals .grand { border-top:1px solid #111; margin-top:8px; padding-top:8px; font-size:1.15rem; font-weight:700; }
+select, input[type=text], input[type=email] { width:100%; padding:11px; border:1px solid #ccc; background:#fff; font-size:.95rem; margin:6px 0 14px; border-radius:4px; }
 label { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:#666; }
+.remove { font-size:.78rem; color:#b00; cursor:pointer; background:none; border:none; }
+.empty { text-align:center; color:#777; padding:50px 0; }
 .note { background:#fdf6e3; border:1px solid #eadfae; padding:16px 20px; font-size:.9rem; line-height:1.7; margin-top:20px; border-radius:4px; }
 .center { text-align:center; }
 footer { background:#111; color:#ddd; margin-top:64px; padding:44px 4vw 34px; }
