@@ -2,14 +2,14 @@ import os, json, urllib.parse
 OUT = os.path.expanduser('~/workspace/canvas_tales_shop/site')
 os.makedirs(OUT, exist_ok=True)
 PRODUCTS = [
-  dict(id='nl', name='Winter Northern Lights', img='nl.webp', medium='Acrylic on canvas', size='16 × 20 in', cat='Paintings', year='2026', price=500,
-       desc='Aurora bands of green and violet over snowy pines, reflected in a frozen pond. Painted at a Richardson studio class on December 26, 2026, and filmed from first stroke to last.'),
-  dict(id='beach', name='Beach Waves', img='beach.webp', medium='Acrylic on canvas', size='16 × 20 in', cat='Paintings', year='2026', price=500,
-       desc='Rolling waves and thick sea foam over a teal to deep blue shore. Painted December 28, 2026; the full sitting is on the channel, condensed into a Short.'),
-  dict(id='cliff', name='The Cliff Tree', img='cliff.webp', medium='Oil pastel on paper', size='Sketchbook page', cat='Oil Pastel', year='2026', price=500,
-       desc='A lone tree on a cliff edge under a glowing moon, with one small heart hanging from its lowest branch. Oil pastel, the artist\u2019s first medium, painted December 28, 2026. Ships flat, ready to frame.'),
-  dict(id='aurora', name='Aurora in My Sketchbook', img='aurora.webp', medium='Acrylic on paper', size='Sketchbook page', cat='Works on Paper', year='2026', price=500,
-       desc='Crescent moon, shooting stars and green aurora over snowy mountains and a still lake. A sketchbook study painted December 28, 2026. Ships flat, ready to frame.'),
+  dict(id='nl', name='Winter Northern Lights', img='nl.webp', medium='Acrylic on canvas', base='Stretched canvas, 16 × 20 in', size='16 × 20 in', cat='Paintings', year='2026', price=500,
+       desc='Aurora bands of green and violet over snowy pines, reflected in a frozen pond. Painted at a Painting with a Twist class on December 26, 2026, on a stretched canvas, and filmed from first stroke to last.'),
+  dict(id='beach', name='Beach Waves', img='beach.webp', medium='Acrylic on canvas panel', base='Canvas panel, 16 × 20 in', size='16 × 20 in', cat='Paintings', year='2026', price=500,
+       desc='Rolling waves and thick sea foam over a teal to deep blue shore. Painted on a canvas panel on December 28, 2026; the full sitting is on the channel, condensed into a Short.'),
+  dict(id='cliff', name='The Cliff Tree', img='cliff.webp', medium='Oil pastel on canvas paper', base='Canvas paper', size='Canvas paper', cat='Oil Pastel', year='2026', price=500,
+       desc='A lone tree on a cliff edge under a glowing moon, with one small heart hanging from its lowest branch. Oil pastel on canvas paper, painted December 28, 2026. Ships flat, ready to frame.'),
+  dict(id='aurora', name='Aurora', img='aurora.webp', medium='Acrylic on canvas paper', base='Canvas paper', size='Canvas paper', cat='Works on Paper', year='2026', price=500,
+       desc='Crescent moon, shooting stars and green aurora over snowy mountains and a still lake. Acrylic on canvas paper, painted December 28, 2026. Ships flat, ready to frame.'),
 ]
 CSS = """
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -143,6 +143,7 @@ def card(p):
     <div class="title"><a href="product-{p['id']}.html">{p['name']}</a></div>
     <div class="artist">Canvas Tales Studio</div>
     <div class="meta">{p['medium']} · {p['size']} · {p['year']}</div>
+    <div class="meta">Base: {p['base']}</div>
     <div class="price">{money(p['price'])}</div>
     <a class="btn small" href="{enquire(p)}">Enquire</a>
   </div>"""
@@ -166,7 +167,7 @@ index = head('Buy Original Art Online') + f"""
 <div class="tile-row">
   <a class="tile" href="shop.html#paintings"><h3>Paintings</h3><p>Acrylic on canvas: northern lights, seas and night skies.</p></a>
   <a class="tile" href="shop.html#oilpastel"><h3>Oil Pastel</h3><p>The studio\u2019s first medium: soft blends, glowing moons.</p></a>
-  <a class="tile" href="shop.html#paper"><h3>Works on Paper</h3><p>Sketchbook originals, shipped flat and ready to frame.</p></a>
+  <a class="tile" href="shop.html#paper"><h3>Works on Paper</h3><p>Originals on canvas paper, shipped flat and ready to frame.</p></a>
 </div>
 <div class="section-head"><h2>Featured artworks</h2><p>New originals, fresh from the easel.</p></div>
 <div class="grid">{''.join(card(p) for p in PRODUCTS)}</div>
@@ -201,7 +202,7 @@ for p in PRODUCTS:
   <div>
     <h1>{p['name']}</h1>
     <div class="artist">Canvas Tales Studio</div>
-    <div class="meta">{p['medium']}<br>{p['size']} · {p['year']}<br>Original artwork, one of a kind</div>
+    <div class="meta">{p['medium']}<br>Base: {p['base']}<br>{p['size']} · {p['year']}<br>Original artwork, one of a kind</div>
     <p class="story">{p['desc']}</p>
     <div class="price">{money(p['price'])}</div>
     <a class="btn solid" href="{enquire(p)}">Enquire</a>
@@ -213,7 +214,7 @@ for p in PRODUCTS:
 pages['artist.html'] = head('The Studio') + """
 <div class="section-head"><h2>Canvas Tales Studio</h2><p>Original paintings, painted on camera</p></div>
 <div class="artist-inner" style="padding-top:26px;">
-  <img src="aurora.webp" alt="Aurora in My Sketchbook">
+  <img src="aurora.webp" alt="Aurora">
   <div><h2>Night skies, painted live</h2>
   <p>Canvas Tales Studio paints night skies, moons, seas and solitary trees. Oil pastel is the studio\u2019s first medium, learned over years of practice; acrylic is its newest, and the studio\u2019s YouTube channel documents the learning in public, one painting at a time.</p>
   <p style="margin-top:14px;">Every work in this gallery was filmed from blank page to final stroke. When you buy one, you are buying the exact piece from the video.</p>
