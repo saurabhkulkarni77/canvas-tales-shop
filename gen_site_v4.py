@@ -2,14 +2,18 @@ import os, json, urllib.parse
 OUT = os.path.expanduser('~/workspace/canvas_tales_shop/site')
 os.makedirs(OUT, exist_ok=True)
 PRODUCTS = [
-  dict(id='nl', name='Winter Northern Lights', img='nl.webp', medium='Acrylic on canvas', base='Stretched canvas, 16 × 20 in', size='16 × 20 in', cat='Paintings', year='2026', price=500,
+  dict(id='nl', name='Winter Northern Lights', img='nl.webp', medium='Acrylic on canvas', base='Stretched canvas, 16 × 20 in', size='16 × 20 in', cat='Paintings', year='2026', price=2500,
        desc='Aurora bands of green and violet over snowy pines, reflected in a frozen pond. Painted at a Painting with a Twist class on December 26, 2026, on a stretched canvas, and filmed from first stroke to last.'),
-  dict(id='beach', name='Beach Waves', img='beach.webp', medium='Acrylic on canvas panel', base='Canvas panel, 16 × 20 in', size='16 × 20 in', cat='Paintings', year='2026', price=500,
+  dict(id='beach', name='Beach Waves', img='beach.webp', medium='Acrylic on canvas panel', base='Canvas panel, 16 × 20 in', size='16 × 20 in', cat='Paintings', year='2026', price=2500,
        desc='Rolling waves and thick sea foam over a teal to deep blue shore. Painted on a canvas panel on December 28, 2026; the full sitting is on the channel, condensed into a Short.'),
-  dict(id='cliff', name='The Cliff Tree', img='cliff.webp', medium='Oil pastel on canvas paper', base='Canvas paper', size='Canvas paper', cat='Oil Pastel', year='2026', price=500,
-       desc='A lone tree on a cliff edge under a glowing moon, with one small heart hanging from its lowest branch. Oil pastel on canvas paper, painted December 28, 2026. Ships flat, ready to frame.'),
-  dict(id='aurora', name='Aurora', img='aurora.webp', medium='Acrylic on canvas paper', base='Canvas paper', size='Canvas paper', cat='Works on Paper', year='2026', price=500,
-       desc='Crescent moon, shooting stars and green aurora over snowy mountains and a still lake. Acrylic on canvas paper, painted December 28, 2026. Ships flat, ready to frame.'),
+  dict(id='cliff', name='The Cliff Tree', img='cliff.webp', medium='Oil pastel on canvas paper', base='Canvas paper', size='Canvas paper', cat='Oil Pastel', year='2026', price=1500,
+       desc='A lone tree on a cliff edge under a glowing moon, with one small heart hanging from its lowest branch. Oil pastel on canvas paper, painted December 28, 2026. Comes framed, ready to hang.'),
+  dict(id='aurora', name='Aurora', img='aurora.webp', medium='Acrylic on canvas paper', base='Canvas paper', size='Canvas paper', cat='Works on Paper', year='2026', price=1500,
+       desc='Crescent moon, shooting stars and green aurora over snowy mountains and a still lake. Acrylic on canvas paper, painted December 28, 2026. Comes framed, ready to hang.'),
+  dict(id='stripes', name='Sunset Stripes', img='stripes.webp', medium='Oil pastel and acrylic on canvas panel', base='Canvas panel, 9 x 12 in', size='9 x 12 in', cat='Oil Pastel', year='2026', price=1500,
+       desc='Vertical stripes of starry blue night alternating with a glowing red orange sunset, over a black hill with one small house and a low sun. Oil pastel and acrylic on a canvas panel, painted December 29, 2026, with the tape stripe method shown in the Sunset Stripes Short. Comes framed, ready to hang.'),
+  dict(id='snowtree', name='Snow Tree', img='snowtree.webp', medium='Oil pastel on canvas paper', base='Canvas paper', size='Canvas paper', cat='Oil Pastel', year='2026', price=1500,
+       desc='A snowy tree under a full moon beside a frozen lake, with the moon path shining across the ice and snow falling. Oil pastel on canvas paper, painted December 29, 2026. This is the painting viewers watched on loop in the Snow Tree Short. Comes framed, ready to hang.'),
 ]
 CSS = """
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -167,7 +171,7 @@ index = head('Buy Original Art Online') + f"""
 <div class="tile-row">
   <a class="tile" href="shop.html#paintings"><h3>Paintings</h3><p>Acrylic on canvas: northern lights, seas and night skies.</p></a>
   <a class="tile" href="shop.html#oilpastel"><h3>Oil Pastel</h3><p>The studio\u2019s first medium: soft blends, glowing moons.</p></a>
-  <a class="tile" href="shop.html#paper"><h3>Works on Paper</h3><p>Originals on canvas paper, shipped flat and ready to frame.</p></a>
+  <a class="tile" href="shop.html#paper"><h3>Works on Paper</h3><p>Originals on canvas paper, sold framed and ready to hang.</p></a>
 </div>
 <div class="section-head"><h2>Featured artworks</h2><p>New originals, fresh from the easel.</p></div>
 <div class="grid">{''.join(card(p) for p in PRODUCTS)}</div>
