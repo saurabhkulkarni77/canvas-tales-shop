@@ -14,6 +14,8 @@ PRODUCTS = [
        desc='Vertical stripes of starry blue night alternating with a glowing red orange sunset, over a black hill with one small house and a low sun. Oil pastel and acrylic on a canvas panel, painted December 29, 2026, with the tape stripe method shown in the Sunset Stripes Short. Comes framed, ready to hang.'),
   dict(id='snowtree', name='Snow Tree', img='snowtree.webp', medium='Oil pastel on canvas paper', base='Canvas paper', size='Canvas paper', cat='Oil Pastel', year='2026', price=1500,
        desc='A snowy tree under a full moon beside a frozen lake, with the moon path shining across the ice and snow falling. Oil pastel on canvas paper, painted December 29, 2026. This is the painting viewers watched on loop in the Snow Tree Short. Comes framed, ready to hang.'),
+  dict(id='cross', name='Crossroads', img='cross.webp', medium='Acrylic on canvas paper', base='Canvas paper', size='Canvas paper', cat='Paintings', year='2026', price=4000,
+       desc='Bold blocks of red, orange, green and deep blue divided by a white tape peel cross. An original abstract painting, painted December 31, 2026. Comes framed, ready to hang.'),
 ]
 CSS = """
 * { margin:0; padding:0; box-sizing:border-box; }
